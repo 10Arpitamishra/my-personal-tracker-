@@ -24,6 +24,14 @@
 .card-head{gap:10px}
 @media(max-width:899px){#memoryForm{grid-template-columns:repeat(2,minmax(0,1fr))}#memoryForm>button{grid-column:1/-1}.ledger-row{grid-template-columns:minmax(0,1fr) auto}.ledger-row>.btn{grid-column:2}}
 @media(max-width:600px){#memoryForm{grid-template-columns:minmax(0,1fr)}#memoryForm>button{grid-column:1}.ledger-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.ledger-row>.btn{grid-column:2;grid-row:2}.ledger-row strong{grid-column:2;grid-row:1}.ledger-row>div{grid-column:1;grid-row:1/3}.card-head .hint{flex-basis:100%}}
+/* Money form uses explicit columns so its save action never runs into a field */
+#moneyForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center}
+#moneyForm>input:first-child,#moneyForm>.two{grid-column:1/-1}
+#moneyForm>.input{width:100%;min-width:0}
+#moneyForm>button{grid-column:2;justify-self:stretch;min-height:44px;white-space:normal}
+#moneyForm .two>*{width:100%;min-width:0}
+#exportCsv{min-width:112px;min-height:40px}
+@media(max-width:600px){#moneyForm{grid-template-columns:minmax(0,1fr)}#moneyForm>input:first-child,#moneyForm>.two,#moneyForm>button{grid-column:1}#moneyForm>button{width:100%}}
 </style>
 </head>
 <body><a class="skip-link" href="#today">Skip to main content</a><div class="wrap">

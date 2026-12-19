@@ -8,6 +8,8 @@ A private-feeling, simple personal dashboard for routines, time, money owed, and
 - Includes optional starting activities for research-paper writing, courses and YouTube learning, reading, meditation, and exercise. Add or remove your own activities.
 - Start and stop a timer for an activity, or tick it off manually. See the time logged for each day.
 - Browse previous days and add a daily note.
+- Plan activities for tomorrow, then tick or remove them from the day view.
+- Use keyboard navigation, visible focus indicators, and reduced-motion support. The layout adapts to smaller screens, and the illustrations feature everyday objects.
 - Record money received from someone and repayments. The outstanding amount is calculated for each person. Currency defaults to INR.
 - Keep a dated archive of books, movies, and restaurants, with ratings and notes.
 - Export the money ledger as CSV and export or restore a complete JSON backup.

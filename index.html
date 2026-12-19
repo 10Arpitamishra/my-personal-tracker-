@@ -17,6 +17,7 @@
       <button class="nav-link active" type="button" data-view="today" aria-current="page"><span aria-hidden="true">⌂</span>Today</button>
       <button class="nav-link" type="button" data-view="work"><span aria-hidden="true">▧</span>Work & content</button>
       <button class="nav-link" type="button" data-view="money"><span aria-hidden="true">₹</span>Money</button>
+      <button class="nav-link" type="button" data-view="memories"><span aria-hidden="true">▤</span>Memories</button>
       <button class="nav-link" type="button" data-view="history"><span aria-hidden="true">▤</span>History</button>
       <button class="nav-link" type="button" data-view="manage"><span aria-hidden="true">⚙</span>Manage</button>
     </nav>
@@ -99,6 +100,12 @@
         <section class="card" aria-labelledby="ledgerHeading"><div class="section-heading"><div><h2 id="ledgerHeading">People & balances</h2><p>Outstanding balances are calculated from received amounts and repayments.</p></div><button type="button" class="btn" id="moneyCsv">Download CSV</button></div><div id="loanList" class="loan-list"></div></section>
       </section>
 
+      <section class="view" id="view-memories" aria-labelledby="memoriesHeading" hidden>
+        <div class="page-heading"><div><div class="eyebrow">A little life archive</div><h1 id="memoriesHeading">Books, films & places</h1><p>Keep the things you read, watch, and discover.</p></div><span class="object-icon book-icon" aria-hidden="true">▤</span></div>
+        <section class="card" aria-labelledby="memoryFormHeading"><div class="section-heading"><div><h2 id="memoryFormHeading">Add a memory</h2><p>A book, movie, restaurant, or place you’d like to remember.</p></div></div><form id="memoryForm" class="form-grid"><label>Type<select name="type"><option>Book</option><option>Movie</option><option>Restaurant</option><option>Place</option></select></label><label>Title or place<input name="title" required maxlength="160" placeholder="Name"></label><label>Date<input name="date" type="date"></label><label>Rating out of five<input name="rating" type="number" min="1" max="5" step="1" placeholder="Optional"></label><label class="span-2">Notes<input name="notes" maxlength="500" placeholder="What would you like to remember?"></label><div class="form-actions span-2"><button type="submit" class="btn primary">Add to my archive</button></div></form></section>
+        <section class="card"><div class="section-heading"><div><h2>My archive</h2><p>Filter and revisit your memories.</p></div><label class="sr-only" for="memoryFilter">Filter memories</label><select id="memoryFilter"><option>Everything</option><option>Book</option><option>Movie</option><option>Restaurant</option><option>Place</option></select></div><div id="memoryList" class="work-list"></div></section>
+      </section>
+
       <section class="view" id="view-history" aria-labelledby="historyHeading" hidden>
         <div class="page-heading"><div><div class="eyebrow">A record, not a score</div><h1 id="historyHeading">History & progress</h1><p>Review your activity and time across dates you choose.</p></div><span class="object-icon history-icon" aria-hidden="true">▤</span></div>
         <section class="card"><div class="section-heading"><div><h2>Choose a date range</h2><p>Summaries use the records you entered for those dates.</p></div></div><div class="date-range"><label>From<input id="historyFrom" type="date"></label><label>To<input id="historyTo" type="date"></label><button type="button" class="btn" id="historyWeek">Last 7 days</button></div></section>
@@ -136,6 +143,8 @@
     <div class="form-actions"><button type="button" class="btn quiet" data-close-dialog="activityDialog">Cancel</button><button type="submit" class="btn primary">Save activity</button></div>
   </form>
 </dialog>
+<dialog id="moveDialog" class="dialog"><form id="moveForm" class="dialog-form" novalidate><div class="dialog-head"><div><div class="eyebrow">Change the plan</div><h2>Move activity</h2></div><button type="button" class="icon-button" data-close-dialog="moveDialog" aria-label="Close move form">×</button></div><input type="hidden" name="activityId"><label>Move this unfinished activity to<input name="date" type="date" required></label><p class="hint">The original date will be marked skipped and the activity will appear on the new date.</p><div class="form-actions"><button type="button" class="btn quiet" data-close-dialog="moveDialog">Cancel</button><button type="submit" class="btn primary">Move activity</button></div></form></dialog>
+<dialog id="repaymentDialog" class="dialog"><form id="repaymentForm" class="dialog-form" novalidate><div class="dialog-head"><div><div class="eyebrow">Money received</div><h2 id="repaymentDialogTitle">Edit repayment</h2></div><button type="button" class="icon-button" data-close-dialog="repaymentDialog" aria-label="Close repayment form">×</button></div><input type="hidden" name="loanId"><input type="hidden" name="repaymentId"><label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Date<input name="date" type="date" required></label><label>Note<input name="note" maxlength="200" placeholder="Optional"></label><p class="form-error" id="repaymentError" role="alert"></p><div class="form-actions"><button type="button" class="btn quiet" data-close-dialog="repaymentDialog">Cancel</button><button type="submit" class="btn primary">Save repayment</button></div></form></dialog>
 <script src="./app.js" defer></script>
 </body>
 </html>

@@ -15,7 +15,6 @@
     <a class="brand" href="./" aria-label="Little by Little home"><span class="brand-mark" aria-hidden="true">✿</span><span><strong>Little by Little</strong><small>Your personal tracker</small></span></a>
     <nav class="side-nav" aria-label="Sections">
       <button class="nav-link active" type="button" data-view="today" aria-current="page"><span aria-hidden="true">⌂</span>Today</button>
-      <button class="nav-link" type="button" data-view="work"><span aria-hidden="true">▧</span>Work & content</button>
       <button class="nav-link" type="button" data-view="memories"><span aria-hidden="true">▤</span>Memories</button>
       <button class="nav-link" type="button" data-view="history"><span aria-hidden="true">▤</span>History</button>
       <button class="nav-link" type="button" data-view="manage"><span aria-hidden="true">⚙</span>Manage</button>
@@ -69,8 +68,8 @@
         </section>
       <section class="card future-home" aria-labelledby="futureHeading">
         <div class="page-heading"><div><div class="eyebrow">Plan ahead</div><h1 id="futureHeading">Future planning</h1><p>Plans stay here until their chosen date.</p></div></div>
-        <section class="card"><form id="futureForm" class="form-grid"><label class="span-2">What do you want to do?<input name="title" maxlength="160" required placeholder="Add a future activity"></label><label>Date<input name="date" type="date" required></label><div class="form-actions"><button type="submit" class="btn primary">Add plan</button></div></form></section>
-        <section class="card"><details id="futureDetails" open><summary><strong>Upcoming plans</strong><span id="futureCount">0</span></summary><div id="futureList" class="future-list"></div></details></section>
+        <details class="future-entry"><summary>＋ Plan a future activity</summary><form id="futureForm" class="form-grid"><label class="span-2">What do you want to do?<input name="title" maxlength="160" required placeholder="Add a future activity"></label><label>Date<input name="date" type="date" required></label><div class="form-actions"><button type="submit" class="btn primary">Add plan</button></div></form></details>
+        <section class="card"><details id="futureDetails"><summary><strong>Upcoming plans</strong><span id="futureCount">0</span></summary><div id="futureList" class="future-list"></div></details></section>
       </section>
         <section class="card reflection-card" aria-labelledby="reflectionHeading">
           <div class="section-heading"><div><h2 id="reflectionHeading">A note for yourself</h2><p>Save a small reflection for this date. No streaks, just your own record.</p></div></div>

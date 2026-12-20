@@ -15,6 +15,7 @@
     <a class="brand" href="./" aria-label="Little by Little home"><span class="brand-mark" aria-hidden="true">✿</span><span><strong>Little by Little</strong><small>Your personal tracker</small></span></a>
     <nav class="side-nav" aria-label="Sections">
       <button class="nav-link active" type="button" data-view="today" aria-current="page"><span aria-hidden="true">⌂</span>Today</button>
+      <button class="nav-link" type="button" data-view="future"><span aria-hidden="true">◷</span>Future plans</button>
       <button class="nav-link" type="button" data-view="work"><span aria-hidden="true">▧</span>Work & content</button>
       <button class="nav-link" type="button" data-view="money"><span aria-hidden="true">₹</span>Money</button>
       <button class="nav-link" type="button" data-view="memories"><span aria-hidden="true">▤</span>Memories</button>
@@ -26,11 +27,8 @@
   </aside>
   <div class="main-area">
     <header class="topbar">
-      <div class="date-controls" aria-label="Choose a day">
-        <button type="button" class="icon-button" id="previousDay" aria-label="Previous day">‹</button>
+      <div class="date-controls" aria-label="Today">
         <button type="button" class="today-button" id="goToday">Today</button>
-        <button type="button" class="icon-button" id="nextDay" aria-label="Next day">›</button>
-        <label class="date-picker-label"><span class="sr-only">Select a date</span><input id="selectedDate" type="date" aria-label="Select a date"></label>
       </div>
       <div id="timerDock" class="timer-dock" hidden>
         <span class="timer-dot" aria-hidden="true"></span>
@@ -60,7 +58,8 @@
           <form id="todoForm" class="inline-form"><label class="sr-only" for="todoInput">Add a to-do for today</label><input id="todoInput" name="title" maxlength="160" required placeholder="What do you need to do today?"><button type="submit" class="btn primary">Add to-do</button></form>
           <div id="todoList" class="todo-list" aria-live="polite"></div>
         </section>
-        <section class="card tomorrow-card" aria-labelledby="tomorrowHeading">
+        <section class="card completed-card" aria-labelledby="completedHeading"><details id="completedDetails"><summary><strong>Completed today</strong> <span id="completedCount">0</span></summary><div id="completedList"></div></details></section>
+        <section class="card tomorrow-card" aria-labelledby="tomorrowHeading" hidden>
           <div class="section-heading"><div><div class="eyebrow">A gentle look ahead</div><h2 id="tomorrowHeading">Plan for tomorrow</h2><p id="tomorrowDate"></p></div><span class="object-icon book-icon" aria-hidden="true">▤</span></div>
           <div id="tomorrowPreview" class="tomorrow-preview"></div>
           <form id="tomorrowForm" class="inline-form">
@@ -76,6 +75,11 @@
         </section>
       </section>
 
+      <section class="view" id="view-future" aria-labelledby="futureHeading" hidden>
+        <div class="page-heading"><div><div class="eyebrow">Plan ahead</div><h1 id="futureHeading">Future planning</h1><p>Plans stay here until their chosen date.</p></div></div>
+        <section class="card"><form id="futureForm" class="form-grid"><label class="span-2">What do you want to do?<input name="title" maxlength="160" required placeholder="Add a future activity"></label><label>Date<input name="date" type="date" required></label><div class="form-actions"><button type="submit" class="btn primary">Add plan</button></div></form></section>
+        <section class="card"><details id="futureDetails" open><summary><strong>Upcoming plans</strong><span id="futureCount">0</span></summary><div id="futureList" class="future-list"></div></details></section>
+      </section>
       <section class="view" id="view-work" aria-labelledby="workHeading" hidden>
         <div class="page-heading"><div><div class="eyebrow">Make, share, learn</div><h1 id="workHeading">Work & content</h1><p>Keep your channels, business work, and research moving at a pace that suits you.</p></div><span class="object-icon video-icon" aria-hidden="true">▶</span></div>
         <div class="summary-grid" id="workSummary"></div>

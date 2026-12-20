@@ -1,152 +1,122 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#EBE9E1">
-  <meta name="description" content="A calm personal planner for daily activities, creator work, time tracking, money, and memories.">
-  <title>Little by Little — Personal Tracker</title>
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-<a class="skip-link" href="#mainContent">Skip to main content</a>
-<div class="app-shell">
-  <aside class="sidebar" aria-label="Main navigation">
-    <a class="brand" href="./" aria-label="Little by Little home"><span class="brand-mark" aria-hidden="true">✿</span><span><strong>Little by Little</strong><small>Your personal tracker</small></span></a>
-    <nav class="side-nav" aria-label="Sections">
-      <button class="nav-link active" type="button" data-view="today" aria-current="page"><span aria-hidden="true">⌂</span>Today</button>
-      <button class="nav-link" type="button" data-view="memories"><span aria-hidden="true">▤</span>Memories</button>
-      <button class="nav-link" type="button" data-view="history"><span aria-hidden="true">▤</span>History</button>
-      <button class="nav-link" type="button" data-view="manage"><span aria-hidden="true">⚙</span>Manage</button>
-    </nav>
-    <div class="sidebar-note"><span aria-hidden="true">☼</span><p>Plans can change.<br><strong>You can begin again.</strong></p></div>
-    <div class="save-state" id="saveState" role="status" aria-live="polite">Saved on this device</div>
-  </aside>
-  <div class="main-area">
-    <header class="topbar">
-      <div class="date-controls" aria-label="Today">
-        <button type="button" class="today-button" id="goToday">Today</button>
-      </div>
-      <div id="timerDock" class="timer-dock" hidden>
-        <span class="timer-dot" aria-hidden="true"></span>
-        <span id="timerTask" class="timer-task"></span>
-        <span id="timerClock" class="timer-clock" role="timer" aria-label="Elapsed time">00:00:00</span>
-        <button type="button" class="btn small" id="timerPause">Pause</button>
-        <button type="button" class="btn small quiet" id="timerStop">Stop</button>
-      </div>
-    </header>
-
-    <main id="mainContent" tabindex="-1">
-      <section class="view active" id="view-today" aria-labelledby="todayHeading">
-        <div class="page-heading">
-          <div><div class="eyebrow" id="dayOfWeek"></div><h1 id="todayHeading">Your day, at your pace</h1><p id="dayPrompt">A clear view of what you planned and the time you spent.</p></div>
-          <div class="day-summary-pill" id="summaryPill">0 complete</div>
-        </div>
-        <div class="summary-grid" id="daySummary" aria-label="Daily summary"></div>
-        <section class="card daily-card" aria-labelledby="activityHeading">
-          <div class="section-heading"><div><h2 id="activityHeading">Your activities</h2><p>Tick a task, change its status, or start a timer when you begin.</p></div><button type="button" class="btn primary" id="openActivityAdd">＋ Add activity</button></div>
-          <div class="progress-wrap"><div class="progress-track" id="progressTrack" role="progressbar" aria-label="Daily completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div><span id="progressText">Nothing completed yet</span></div>
-          <div id="activityList" class="activity-list"></div>
-          <div id="activityEmpty" class="empty-state" hidden><span class="object-icon" aria-hidden="true">▤</span><strong>A little space for today</strong><p>Add an activity or bring a plan forward to get started.</p><button type="button" class="btn" id="emptyAdd">Add an activity</button></div>
-          <div class="next-step" id="nextStep" aria-live="polite"></div>
-        </section>
-        <section class="card completed-card"><details id="completedDetails"><summary><strong>Completed today</strong> <span id="completedCount">0</span></summary><div id="completedList"></div></details></section>
-        <section class="card todo-card" aria-labelledby="todoHeading">
-          <div class="section-heading"><div><h2 id="todoHeading">Today’s to-dos</h2><p>Quick one-off tasks for this date. Check them off when you’re done.</p></div></div>
-          <form id="todoForm" class="inline-form"><label class="sr-only" for="todoInput">Add a to-do for today</label><input id="todoInput" name="title" maxlength="160" required placeholder="What do you need to do today?"><button type="submit" class="btn primary">Add to-do</button></form>
-          <div id="todoList" class="todo-list" aria-live="polite"></div>
-        </section>
-        <section class="card tomorrow-card" aria-labelledby="tomorrowHeading" hidden>
-          <div class="section-heading"><div><div class="eyebrow">A gentle look ahead</div><h2 id="tomorrowHeading">Plan for tomorrow</h2><p id="tomorrowDate"></p></div><span class="object-icon book-icon" aria-hidden="true">▤</span></div>
-          <div id="tomorrowPreview" class="tomorrow-preview"></div>
-          <form id="tomorrowForm" class="inline-form">
-            <label class="sr-only" for="tomorrowInput">Add a plan for tomorrow</label>
-            <input id="tomorrowInput" name="title" maxlength="120" required placeholder="Add a task, reminder, or idea">
-            <button type="submit" class="btn primary">Add to tomorrow</button>
-          </form>
-        </section>
-      <section class="card future-home" aria-labelledby="futureHeading">
-        <div class="page-heading"><div><div class="eyebrow">Plan ahead</div><h1 id="futureHeading">Future planning</h1><p>Plans stay here until their chosen date.</p></div></div>
-        <details class="future-entry"><summary>＋ Plan a future activity</summary><form id="futureForm" class="form-grid"><label class="span-2">What do you want to do?<input name="title" maxlength="160" required placeholder="Add a future activity"></label><label>Date<input name="date" type="date" required></label><div class="form-actions"><button type="submit" class="btn primary">Add plan</button></div></form></details>
-        <section class="card"><details id="futureDetails"><summary><strong>Upcoming plans</strong><span id="futureCount">0</span></summary><div id="futureList" class="future-list"></div></details></section>
-      </section>
-        <section class="card reflection-card" aria-labelledby="reflectionHeading">
-          <div class="section-heading"><div><h2 id="reflectionHeading">A note for yourself</h2><p>Save a small reflection for this date. No streaks, just your own record.</p></div></div>
-          <div class="reflection-grid"><label>How are you feeling?<select id="moodSelect"><option value="">Choose if you like</option><option>Calm</option><option>Good</option><option>Okay</option><option>Tired</option><option>Stretched</option></select></label><label>Energy today<select id="energySelect"><option value="">Choose if you like</option><option>Low</option><option>Steady</option><option>High</option></select></label></div>
-          <label for="dayNote">A few words about the day</label><textarea id="dayNote" rows="3" maxlength="1000" placeholder="What would you like to remember?"></textarea>
-        </section>
-      </section>
-
-      <section class="view" id="view-work" aria-labelledby="workHeading" hidden>
-        <div class="page-heading"><div><div class="eyebrow">Make, share, learn</div><h1 id="workHeading">Work & content</h1><p>Keep your channels, business work, and research moving at a pace that suits you.</p></div><span class="object-icon video-icon" aria-hidden="true">▶</span></div>
-        <div class="summary-grid" id="workSummary"></div>
-        <section class="card" aria-labelledby="workFormHeading">
-          <div class="section-heading"><div><h2 id="workFormHeading">Add a work task</h2><p>Use the workflow only as far as it helps. You can change it later.</p></div></div>
-          <form id="workForm" class="form-grid">
-            <input type="hidden" name="id">
-            <label class="span-2">Task or content title<input name="title" required maxlength="160" placeholder="e.g. Draft a video about…"></label>
-            <label>Project or channel<select name="project" id="workProject"></select></label>
-            <label>Content type<select name="contentType"><option>Other</option><option>Video</option><option>Post</option><option>Short</option><option>Research</option><option>Milestone</option></select></label>
-            <label>Workflow stage<select name="stage" id="workStage"></select></label>
-            <label>Repeat<select name="recurrence"><option value="once">One time</option><option value="daily">Every day</option><option value="weekly">Every week</option></select></label>
-            <label>Due date<input name="dueDate" type="date"></label>
-            <label>Planned time (minutes)<input name="plannedMinutes" type="number" min="0" step="5" placeholder="Optional"></label>
-            <label>Actual time (minutes)<input name="actualMinutes" type="number" min="0" step="1" placeholder="Optional"></label>
-            <label class="span-2">Notes<textarea name="notes" rows="2" maxlength="1000" placeholder="Ideas, links, or next steps"></textarea></label>
-            <div class="form-actions span-2"><button class="btn primary" type="submit" id="workSubmit">Add task</button><button class="btn quiet" type="button" id="workCancel" hidden>Cancel edit</button></div>
-          </form>
-        </section>
-        <section class="card" aria-labelledby="workListHeading"><div class="section-heading wrap-heading"><div><h2 id="workListHeading">My work board</h2><p>Filter by project and workflow stage.</p></div><div class="filters"><label class="sr-only" for="projectFilter">Filter by project</label><select id="projectFilter"></select><label class="sr-only" for="stageFilter">Filter by stage</label><select id="stageFilter"></select></div></div><div id="workList" class="work-list"></div></section>
-        <section class="card" aria-labelledby="milestoneHeading"><div class="section-heading"><div><h2 id="milestoneHeading">Research & milestones</h2><p>Use flexible milestones for your paper or any longer project.</p></div></div><form id="milestoneForm" class="inline-form"><label class="sr-only" for="milestoneTitle">Milestone name</label><input id="milestoneTitle" name="title" required placeholder="e.g. Finish first draft"><label class="sr-only" for="milestoneDate">Milestone due date</label><input id="milestoneDate" name="dueDate" type="date"><button type="submit" class="btn primary">Add milestone</button></form><div id="milestoneList" class="milestone-list"></div></section>
-      </section>
-
-      <section class="view" id="view-money" hidden><div id="moneySummary"></div><form id="loanForm"><input type="hidden" name="id"><input name="person"><input name="amount"><input name="date" type="date"><input name="notes"></form><button id="moneyCsv" type="button"></button><div id="loanList"></div><select id="currencySelect"><option value="INR">INR</option></select></section>
-      <section class="view" id="view-memories" aria-labelledby="memoriesHeading" hidden>
-        <div class="page-heading"><div><div class="eyebrow">A little life archive</div><h1 id="memoriesHeading">Books, films & places</h1><p>Keep the things you read, watch, and discover.</p></div><span class="object-icon book-icon" aria-hidden="true">▤</span></div>
-        <section class="card" aria-labelledby="memoryFormHeading"><div class="section-heading"><div><h2 id="memoryFormHeading">Add a memory</h2><p>A book, movie, restaurant, or place you’d like to remember.</p></div></div><form id="memoryForm" class="form-grid"><label>Type<select name="type"><option>Book</option><option>Movie</option><option>Restaurant</option><option>Place</option></select></label><label>Title or place<input name="title" required maxlength="160" placeholder="Name"></label><label>Date<input name="date" type="date"></label><label>Rating out of five<input name="rating" type="number" min="1" max="5" step="1" placeholder="Optional"></label><label class="span-2">Notes<input name="notes" maxlength="500" placeholder="What would you like to remember?"></label><div class="form-actions span-2"><button type="submit" class="btn primary">Add to my archive</button></div></form></section>
-        <section class="card"><div class="section-heading"><div><h2>My archive</h2><p>Filter and revisit your memories.</p></div><label class="sr-only" for="memoryFilter">Filter memories</label><select id="memoryFilter"><option>Everything</option><option>Book</option><option>Movie</option><option>Restaurant</option><option>Place</option></select></div><div id="memoryList" class="work-list"></div></section>
-      </section>
-
-      <section class="view" id="view-history" aria-labelledby="historyHeading" hidden>
-        <div class="page-heading"><div><div class="eyebrow">A record, not a score</div><h1 id="historyHeading">History & progress</h1><p>Review your activity and time across dates you choose.</p></div><span class="object-icon history-icon" aria-hidden="true">▤</span></div>
-        <section class="card consistency-card" aria-labelledby="consistencyHeading"><div class="section-heading"><div><div class="eyebrow">Patterns from your own records</div><h2 id="consistencyHeading">What you’re consistent with</h2><p>See which activities you complete most often across the dates you’ve recorded.</p></div><label class="consistency-range">Look back<select id="consistencyRange"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="all">All recorded days</option></select></label></div><div id="consistencySummary" class="consistency-summary"></div><div id="consistencyList" class="consistency-list" aria-live="polite"></div><p class="hint consistency-note">This is based on days where an activity was planned and marked completed. A blank day is left out; skipped activities don’t count as missed.</p></section>
-        <section class="card"><div class="section-heading"><div><h2>Choose a date range</h2><p>Summaries use the records you entered for those dates.</p></div></div><div class="date-range"><label>From<input id="historyFrom" type="date"></label><label>To<input id="historyTo" type="date"></label><button type="button" class="btn" id="historyWeek">Last 7 days</button></div></section>
-        <div class="summary-grid" id="historySummary"></div>
-        <div class="history-grid"><section class="card" aria-labelledby="categoryTimeHeading"><h2 id="categoryTimeHeading">Time by activity type</h2><p class="hint">Tracked duration from timers and manual entries.</p><div id="categoryChart" class="category-chart"></div></section><section class="card" aria-labelledby="dailyHistoryHeading"><h2 id="dailyHistoryHeading">Daily activity</h2><p class="hint">Select a day to review or edit it.</p><div id="dailyHistory" class="daily-history"></div></section></div>
-      </section>
-
-      <section class="view" id="view-manage" aria-labelledby="manageHeading" hidden>
-        <div class="page-heading"><div><div class="eyebrow">Your tracker, your rules</div><h1 id="manageHeading">Manage & backup</h1><p>Edit your activity list, categories, projects, workflow stages, currency, and data.</p></div></div>
-        <section class="card" aria-labelledby="activityManageHeading"><div class="section-heading"><div><h2 id="activityManageHeading">Daily activities</h2><p>Pause, archive, restore, reorder, edit, or remove items. Recurrence and mandatory status are editable.</p></div><button type="button" class="btn primary" id="manageAddActivity">＋ Add activity</button></div><div id="manageActivityList" class="manage-list"></div></section>
-        <div class="management-grid">
-          <section class="card"><h2>Categories</h2><p class="hint">Use these to group time in your history.</p><form id="categoryForm" class="inline-form"><label class="sr-only" for="categoryName">New category</label><input id="categoryName" required placeholder="Add category"><button class="btn" type="submit">Add</button></form><div id="categoryList" class="simple-list"></div></section>
-          <section class="card"><h2>Projects & channels</h2><p class="hint">Your channels, business, research, and other projects.</p><form id="projectForm" class="inline-form"><label class="sr-only" for="projectName">New project</label><input id="projectName" required placeholder="Add project or channel"><button class="btn" type="submit">Add</button></form><div id="projectList" class="simple-list"></div></section>
-          <section class="card"><h2>Workflow stages</h2><p class="hint">Rename or change the steps used on your work board.</p><form id="stageForm" class="inline-form"><label class="sr-only" for="stageName">New workflow stage</label><input id="stageName" required placeholder="Add stage"><button class="btn" type="submit">Add</button></form><div id="stageList" class="simple-list"></div></section>
-          <section class="card"><h2>Preferences</h2><p class="hint">Choose the currency used in your money ledger.</p><label for="currencySelect">Currency</label><select id="currencySelect"><option value="INR">INR · Indian rupee (₹)</option><option value="USD">USD · US dollar ($)</option><option value="EUR">EUR · Euro (€)</option><option value="GBP">GBP · British pound (£)</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option></select></section>
-        </div>
-        <section class="card backup-card" aria-labelledby="backupHeading"><div class="section-heading"><div><h2 id="backupHeading">Your data & backups</h2><p>Data is stored in this browser only. It is not sent to a server or synced to your other devices.</p></div></div><div class="backup-actions"><button type="button" class="btn primary" id="exportData">Download JSON backup</button><label class="file-button">Choose backup file<input type="file" id="importFile" accept="application/json,.json"></label><label>When records match<select id="importMode"><option value="merge">Merge new records; keep this device’s existing records</option><option value="replace">Replace all tracker data with the backup</option></select></label><button type="button" class="btn" id="importData" disabled>Import backup</button></div><p class="inline-status" id="backupStatus" role="status" aria-live="polite"></p></section>
-      </section>
-    </main>
-    <footer class="site-footer"><span>Saved in this browser with no account or tracking.</span><span id="saveFoot">Saved on this device</span></footer>
-  </div>
-</div>
-
-<dialog id="activityDialog" class="dialog">
-  <form id="activityForm" method="dialog" class="dialog-form" novalidate>
-    <div class="dialog-head"><div><div class="eyebrow">Your daily plan</div><h2 id="activityDialogTitle">Add activity</h2></div><button type="button" class="icon-button" data-close-dialog="activityDialog" aria-label="Close activity form">×</button></div>
-    <input type="hidden" name="id"><input type="hidden" name="editMode">
-    <label>Activity name<input name="name" required maxlength="120" placeholder="What would you like to do?"></label>
-    <label>Description (optional)<input name="description" maxlength="240" placeholder="A helpful detail"></label>
-    <div class="form-grid two-col"><label>Category<select name="category" id="activityCategory"></select></label><label>Repeat<select name="recurrence"><option value="daily">Every day</option><option value="weekdays">Selected days</option><option value="once">Only this date</option></select></label></div>
-    <fieldset id="weekdayPicker" class="weekday-picker" hidden><legend>Repeat on</legend><label><input type="checkbox" name="days" value="1"> Mon</label><label><input type="checkbox" name="days" value="2"> Tue</label><label><input type="checkbox" name="days" value="3"> Wed</label><label><input type="checkbox" name="days" value="4"> Thu</label><label><input type="checkbox" name="days" value="5"> Fri</label><label><input type="checkbox" name="days" value="6"> Sat</label><label><input type="checkbox" name="days" value="0"> Sun</label></fieldset>
-    <div class="form-grid two-col"><label>Planned start time (optional)<input name="planTime" type="time"></label><label>Planned duration (minutes)<input name="plannedMinutes" type="number" min="0" step="5" placeholder="Optional"></label></div>
-    <label class="checkbox-line"><input type="checkbox" name="mandatory"> Mark as a daily essential</label>
-    <p class="form-error" id="activityError" role="alert"></p>
-    <div class="form-actions"><button type="button" class="btn quiet" data-close-dialog="activityDialog">Cancel</button><button type="submit" class="btn primary">Save activity</button></div>
-  </form>
-</dialog>
-<dialog id="moveDialog" class="dialog"><form id="moveForm" class="dialog-form" novalidate><div class="dialog-head"><div><div class="eyebrow">Change the plan</div><h2>Move activity</h2></div><button type="button" class="icon-button" data-close-dialog="moveDialog" aria-label="Close move form">×</button></div><input type="hidden" name="activityId"><label>Move this unfinished activity to<input name="date" type="date" required></label><p class="hint">The original date will be marked skipped and the activity will appear on the new date.</p><div class="form-actions"><button type="button" class="btn quiet" data-close-dialog="moveDialog">Cancel</button><button type="submit" class="btn primary">Move activity</button></div></form></dialog>
-<dialog id="repaymentDialog" class="dialog"><form id="repaymentForm" class="dialog-form" novalidate><div class="dialog-head"><div><div class="eyebrow">Money received</div><h2 id="repaymentDialogTitle">Edit repayment</h2></div><button type="button" class="icon-button" data-close-dialog="repaymentDialog" aria-label="Close repayment form">×</button></div><input type="hidden" name="loanId"><input type="hidden" name="repaymentId"><label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Date<input name="date" type="date" required></label><label>Note<input name="note" maxlength="200" placeholder="Optional"></label><p class="form-error" id="repaymentError" role="alert"></p><div class="form-actions"><button type="button" class="btn quiet" data-close-dialog="repaymentDialog">Cancel</button><button type="submit" class="btn primary">Save repayment</button></div></form></dialog>
-<script src="./app.js" defer></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2f6f5e"><title>Little by Little</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1f2a27;--mute:#69756f;--line:#e4e0d6;--acc:#2f6f5e;--soft:#e9f2ee;--warn:#b4532a}
+@media(prefers-color-scheme:dark){:root{--bg:#141917;--card:#1d2421;--ink:#e8efec;--mute:#95a39d;--line:#2c3631;--acc:#58b59c;--soft:#1f3029;--warn:#e08a5f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+main{max-width:680px;margin:0 auto;padding:12px 14px}h2{font-size:1.05rem;margin:.2rem 0 .6rem}small,.m{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}.warn{border-color:var(--warn)}
+input,select,textarea,button{font:inherit;color:inherit}input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}textarea{width:100%}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer}.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.sm{padding:6px 10px;white-space:nowrap}.btn.on{background:var(--soft);border-color:var(--acc);color:var(--acc)}
+.add,.f{display:flex;gap:8px;flex-wrap:wrap}.add input[name=t],.f input{flex:1 1 150px}
+.nav{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:12px}.nav b{flex:1;text-align:center}
+.it{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.it:first-of-type{border-top:0}.it .t{flex:1;min-width:0}.it .t b{font-weight:500;overflow-wrap:anywhere}.it.done .t b{text-decoration:line-through;color:var(--mute)}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--acc);background:none;color:#fff;font-weight:700;cursor:pointer;flex:none}.done .chk{background:var(--acc)}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;padding:6px}.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stats .card{margin:0;text-align:center;padding:10px}.stats b{font-size:1.3rem;display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.chips .btn{border-radius:20px;padding:5px 12px}
+.cols{display:flex;align-items:flex-end;gap:2px;height:60px;margin:8px 0}.cols i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:3px;opacity:.85}.cols i.z{background:var(--line)}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+#dock{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff;display:flex;gap:10px;align-items:center;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top))}#dock[hidden]{display:none}#dock b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#dock .btn{color:var(--ink)}.dot{width:9px;height:9px;border-radius:50%;background:#fff6}.dot.live{background:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;background:none;border:0;padding:10px 0;color:var(--mute);cursor:pointer;font-size:.8rem}nav button span{display:block;font-size:1.25rem}nav .on{color:var(--acc);font-weight:600}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;opacity:0;transition:.2s;pointer-events:none}#toast.s{opacity:1}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="dock" hidden></div><main id="app"></main>
+<nav aria-label="Sections"><button data-a="tab" data-t="today"><span>✓</span>Today</button><button data-a="tab" data-t="money"><span>₹</span>Money</button><button data-a="tab" data-t="mem"><span>★</span>Memories</button><button data-a="tab" data-t="ins"><span>▦</span>Insights</button></nav>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const KEY='lbl4',$=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
+const ymd=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c,12)},add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)},wd=d=>pd(d).getDay(),today=()=>ymd();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hm=s=>s<60?(s|0)+'s':s<3600?Math.round(s/60)+'m':(s/3600|0)+'h '+Math.round(s%3600/60)+'m';
+const clock=s=>[s/3600,s%3600/60,s%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':');
+const money=v=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:S.cur}).format(v)}catch{return S.cur+' '+v.toFixed(2)}};
+const DEF=[['news','Listen to the news'],['ram','Write Ram Ram (10 min)'],['yt','Make a video for my YouTube channel'],['sis','Post for my sister’s company'],['sisyt','Post a video on my sister’s YouTube'],['read','Read a book'],['move','Exercise']];
+const blank=seed=>({v:4,cur:'INR',routines:seed===false?[]:DEF.map(([id,name])=>({id,name,days:[0,1,2,3,4,5,6],start:today(),off:false})),log:{},tasks:[],notes:{},ledger:[],memories:[],timer:null,bk:0});
+let S,sel=today(),tab='today',range=7,mf='All';
+function norm(o){const b=blank(false);return{...b,...o,v:4}}
+function conv(o){const n=blank(false);n.cur=o.settings?.currency||'INR';
+ (o.activities||[]).forEach(a=>n.routines.push({id:String(a.id),name:a.title||a.name||'Activity',days:a.recurrence==='weekdays'&&a.days?.length?a.days:[0,1,2,3,4,5,6],start:'0000-00-00',off:!!(a.archived||a.paused||a.recurrence==='once')}));
+ const rid=new Set(n.routines.map(r=>r.id));
+ for(const[d,day]of Object.entries(o.days||{})){for(const[id,e]of Object.entries(day.entries||{})){const done=e.status==='completed',sec=Math.round(e.actualSeconds||0);if(!done&&!sec)continue;if(rid.has(id))(n.log[d]??={})[id]={done,sec};else n.tasks.push({id:uid(),title:e.title||id,date:d,done,sec})}
+  (day.todos||[]).forEach(t=>n.tasks.push({id:uid(),title:t.title,date:d,done:!!t.done,sec:0}));if(day.note||day.mood)n.notes[d]={note:day.note||'',mood:''}}
+ (o.workItems||[]).forEach(w=>n.tasks.push({id:uid(),title:w.title+(w.project?' · '+w.project:''),date:w.dueDate||today(),done:w.stage==='Published',sec:Math.round((w.actualMinutes||0)*60)}));
+ (o.milestones||[]).forEach(m=>n.tasks.push({id:uid(),title:m.title||m.name||'Milestone',date:m.dueDate||m.date||today(),done:!!(m.done||m.completed),sec:0}));
+ (o.loans||[]).forEach(l=>{const p=l.person||'Unknown';n.ledger.push({id:uid(),person:p,type:'got',amount:+l.amount||0,date:l.date||today(),note:l.purpose||l.notes||''});(l.repayments||[]).forEach(r=>n.ledger.push({id:uid(),person:p,type:'paid',amount:+r.amount||0,date:r.date||today(),note:r.note||''}))});
+ n.memories=(o.memories||[]).map(m=>({id:uid(),type:m.type||'Book',title:m.title||'',rating:+m.rating||0,notes:m.notes||m.note||'',date:m.date||today()}));return n}
+async function legacy(){try{const o=await new Promise(ok=>{const q=indexedDB.open('little-by-little-tracker');q.onupgradeneeded=()=>q.transaction.abort();q.onerror=()=>ok(null);q.onsuccess=()=>{try{const db=q.result;if(!db.objectStoreNames.contains('app-data')){db.close();return ok(null)}const g=db.transaction('app-data').objectStore('app-data').get('tracker');g.onsuccess=()=>{db.close();ok(g.result||null)};g.onerror=()=>ok(null)}catch{ok(null)}}});if(o)return conv(o)}catch{}
+ try{const r=localStorage.getItem('little-by-little-tracker-v3');if(r)return conv(JSON.parse(r))}catch{}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('Could not save — download a backup now')}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('s');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('s'),2600)}
+const ent=(k,id,d)=>k==='r'?((S.log[d]??={})[id]??={done:false,sec:0}):S.tasks.find(t=>t.id===id);
+const el=()=>{const t=S.timer;return t?t.acc+(t.on?(Date.now()-t.on)/1000:0):0};
+const isRun=(k,id,d)=>{const t=S.timer;return !!t&&t.k===k&&t.id===id&&t.date===d};
+function stopT(){const t=S.timer;if(!t)return;const r=ent(t.k,t.id,t.date);if(r)r.sec=(r.sec||0)+Math.round(el());S.timer=null}
+function items(d){const L=[];S.routines.forEach(r=>{if((!r.off&&r.days.includes(wd(d))&&r.start<=d)||S.log[d]?.[r.id]){const e=S.log[d]?.[r.id]||{};L.push({k:'r',id:r.id,t:r.name,done:!!e.done,sec:e.sec||0,rep:1,d})}});S.tasks.forEach(t=>{if(t.date===d)L.push({k:'t',id:t.id,t:t.title,done:!!t.done,sec:t.sec||0,d})});L.forEach(i=>{if(isRun(i.k,i.id,d))i.sec+=el()});return L}
+function row(i,over){const run=isRun(i.k,i.id,i.d),a=`data-k="${i.k}" data-id="${esc(i.id)}" data-d="${i.d}"`;
+ return`<div class="it${i.done?' done':''}"><button class="chk" data-a="tg" ${a} aria-label="Mark ${esc(i.t)} ${i.done?'not done':'done'}">${i.done?'✓':''}</button><div class="t"><b>${esc(i.t)}</b><br><small>${i.rep?'↻ ':''}${over?'was '+i.d+' · ':''}${i.sec?hm(i.sec):''}</small></div>${over?`<button class="btn sm" data-a="mv" ${a}>→ Today</button>`:''}<button class="btn sm${run?' on':''}" data-a="tm" ${a} aria-label="${run?'Stop':'Start'} timer">${run?'■ <span class="clk">'+clock(el())+'</span>':'▶'}</button>${i.k==='t'?`<button class="x" data-a="x" ${a} aria-label="Delete">✕</button>`:''}</div>`}
+function vToday(){const L=items(sel),over=sel===today()?S.tasks.filter(t=>!t.done&&t.date<sel).map(t=>({k:'t',id:t.id,t:t.title,done:false,sec:t.sec||0,d:t.date})):[];
+ const dn=L.filter(i=>i.done).length,pct=L.length?Math.round(dn/L.length*100):0,secs=L.reduce((n,i)=>n+i.sec,0),nt=S.notes[sel]||{};
+ const stale=Object.keys(S.log).length+S.tasks.length+S.ledger.length+S.memories.length>5&&(!S.bk||Date.now()-S.bk>14*864e5);
+ return(stale?`<div class="card warn">Your data lives only in this browser. <button class="btn sm p" data-a="exp">Download backup</button></div>`:'')+
+ `<div class="nav"><button class="btn" data-a="dd" data-n="-1" aria-label="Previous day">‹</button><b>${pd(sel).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'})}</b>${sel!==today()?'<button class="btn" data-a="dd" data-n="0">Today</button>':''}<button class="btn" data-a="dd" data-n="1" aria-label="Next day">›</button></div>
+ <div class="card"><div class="row" style="border:0;padding-top:0"><b>${dn} of ${L.length} done</b><small>${secs?hm(secs)+' tracked':''}</small></div><div class="bar"><i style="width:${pct}%"></i></div></div>
+ <form class="card add" id="addf"><input name="t" required maxlength="120" placeholder="Add a task or routine…" aria-label="New task"><select name="rep" aria-label="Repeat"><option value="once">Just this day</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option></select><button class="btn p">Add</button></form>
+ ${over.length?`<div class="card warn"><h2>Unfinished from earlier</h2>${over.map(i=>row(i,1)).join('')}</div>`:''}
+ <div class="card">${L.length?[...L.filter(i=>!i.done),...L.filter(i=>i.done)].map(i=>row(i)).join(''):'<p class="m">Nothing planned for this day. Add something above.</p>'}</div>
+ <div class="card"><h2>Day note</h2><div class="chips">${['😊','🙂','😐','😴','😣'].map(m=>`<button class="btn sm${nt.mood===m?' on':''}" data-a="mood" data-m="${m}" aria-label="Mood ${m}">${m}</button>`).join('')}</div><textarea id="note" rows="3" maxlength="1000" placeholder="A few words about the day" aria-label="Day note">${esc(nt.note||'')}</textarea></div>`}
+function bal(){const m={};S.ledger.forEach(e=>{const k=e.person.trim().toLowerCase();m[k]??={name:e.person.trim(),b:0};m[k].b=Math.round((m[k].b+(e.type==='got'?1:-1)*e.amount)*100)/100});return Object.values(m).sort((a,b)=>b.b-a.b)}
+function vMoney(){const B=bal(),owe=B.reduce((n,p)=>n+Math.max(0,p.b),0);
+ return`<div class="card"><small>You still owe</small><div style="font-size:1.8rem;font-weight:700">${money(owe)}</div>${B.map(p=>`<div class="row"><span>${esc(p.name)}</span><span>${p.b>0.005?`<b>${money(p.b)}</b> <button class="btn sm" data-a="rep" data-p="${esc(p.name)}" data-b="${p.b}">Repaid all</button>`:p.b<-0.005?`<small>overpaid ${money(-p.b)}</small>`:'<small>settled ✓</small>'}</span></div>`).join('')}</div>
+ <form class="card f" id="moneyf"><input name="person" required list="ppl" placeholder="Person" aria-label="Person"><datalist id="ppl">${B.map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist><input name="amount" type="number" step="0.01" min="0.01" required placeholder="Amount" style="max-width:110px" aria-label="Amount"><select name="type" aria-label="Type"><option value="got">I received</option><option value="paid">I paid back</option></select><input name="date" type="date" value="${today()}" aria-label="Date"><input name="note" placeholder="Note (optional)" maxlength="100"><button class="btn p">Save</button></form>
+ <div class="card"><div class="row" style="border:0;padding-top:0"><h2>History</h2><button class="btn sm" data-a="csv">Export CSV</button></div>${[...S.ledger].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,40).map(e=>`<div class="row"><span>${esc(e.person)} <small>${e.date}${e.note?' · '+esc(e.note):''}</small></span><span>${e.type==='got'?'+':'−'}${money(e.amount)} <button class="x" data-a="lx" data-id="${e.id}" aria-label="Delete entry">✕</button></span></div>`).join('')||'<p class="m">No entries yet.</p>'}</div>`}
+function vMem(){const T=['All','Book','Movie','Restaurant','Place'],L=S.memories.filter(m=>mf==='All'||m.type===mf).sort((a,b)=>b.date.localeCompare(a.date));
+ return`<form class="card f" id="memf"><select name="type" aria-label="Type">${T.slice(1).map(t=>`<option>${t}</option>`).join('')}</select><input name="title" required maxlength="100" placeholder="Title or place" aria-label="Title"><select name="rating" aria-label="Rating"><option value="0">Rating</option>${[5,4,3,2,1].map(n=>`<option value="${n}">${'★'.repeat(n)}</option>`).join('')}</select><input name="notes" maxlength="300" placeholder="Notes (optional)"><button class="btn p">Save</button></form>
+ <div class="chips">${T.map(t=>`<button class="btn sm${mf===t?' on':''}" data-a="mf" data-f="${t}">${t}</button>`).join('')}</div>
+ <div class="card">${L.map(m=>`<div class="row"><span><b>${esc(m.title)}</b> <small>${m.type} · ${m.date}</small>${m.notes?`<br><small>${esc(m.notes)}</small>`:''}</span><span>${'★'.repeat(m.rating)} <button class="x" data-a="mx" data-id="${m.id}" aria-label="Delete">✕</button></span></div>`).join('')||'<p class="m">Nothing saved yet.</p>'}</div>`}
+function vIns(){const days=[];for(let i=range-1;i>=0;i--)days.push(add(today(),-i));let tot=0,dn=0,sec=0;const per={},bars=[];
+ days.forEach(d=>{let t=0,x=0;items(d).forEach(i=>{t++;if(i.done)x++;sec+=i.sec;const p=per[i.t]??={due:0,done:0,sec:0};p.due++;p.done+=i.done?1:0;p.sec+=i.sec});tot+=t;dn+=x;bars.push(t?x/t:null)});
+ const P=Object.entries(per).sort((a,b)=>b[1].sec-a[1].sec||b[1].due-a[1].due).slice(0,15);
+ return`<div class="chips">${[7,30,90].map(n=>`<button class="btn sm${range===n?' on':''}" data-a="rng" data-n="${n}">${n} days</button>`).join('')}</div>
+ <div class="stats"><div class="card"><b>${tot?Math.round(dn/tot*100):0}%</b><small>completed</small></div><div class="card"><b>${dn}</b><small>done</small></div><div class="card"><b>${hm(sec)}</b><small>tracked</small></div></div>
+ <div class="card"><h2>Daily completion</h2><div class="cols" aria-hidden="true">${bars.slice(-30).map(b=>`<i class="${b==null?'z':''}" style="height:${b==null?5:Math.max(5,b*100)}%"></i>`).join('')}</div></div>
+ <div class="card"><h2>By activity</h2>${P.map(([n,p])=>`<div style="margin:0 0 10px"><div class="row" style="border:0;padding:0"><span>${esc(n)}</span><small>${p.done}/${p.due}${p.sec?' · '+hm(p.sec):''}</small></div><div class="bar"><i style="width:${p.due?p.done/p.due*100:0}%"></i></div></div>`).join('')||'<p class="m">No data yet.</p>'}</div>
+ <div class="card"><h2>Routines</h2>${S.routines.map(r=>`<div class="row"><span${r.off?' class="m"':''}>${esc(r.name)} <small>${r.days.length===7?'daily':r.days.map(n=>'SMTWTFS'[n]).join(' ')}</small></span><span><button class="btn sm" data-a="rn" data-id="${esc(r.id)}">Rename</button> <button class="btn sm" data-a="ra" data-id="${esc(r.id)}">${r.off?'Restore':'Pause'}</button> <button class="x" data-a="rd" data-id="${esc(r.id)}" aria-label="Delete routine">✕</button></span></div>`).join('')||'<p class="m">Add routines from the Today tab.</p>'}</div>
+ <div class="card"><h2>Settings & backup</h2><div class="f"><select id="cur" aria-label="Currency">${['INR','USD','EUR','GBP','AED'].map(c=>`<option${S.cur===c?' selected':''}>${c}</option>`).join('')}</select><button class="btn" data-a="exp">Download backup</button><label class="btn">Restore backup<input id="imp" type="file" accept=".json" hidden></label></div><p><small>${S.bk?'Last backup: '+new Date(S.bk).toLocaleDateString():'No backup yet.'} Data stays in this browser; use backup to move it to another device. Old “Little by Little” backups can be restored here too.</small></p></div>`}
+function dock(){const t=S.timer,D=$('#dock');if(!t){D.hidden=true;return}const r=ent(t.k,t.id,t.date),n=t.k==='r'?S.routines.find(x=>x.id===t.id)?.name:r?.title;D.hidden=false;D.innerHTML=`<span class="dot${t.on?' live':''}"></span><b>${esc(n||'')}</b><span class="c">${clock(el())}</span><button class="btn sm" data-a="tp">${t.on?'Pause':'Resume'}</button><button class="btn sm" data-a="ts">Stop</button>`}
+function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));$('#app').innerHTML={today:vToday,money:vMoney,mem:vMem,ins:vIns}[tab]();dock()}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const D=b.dataset,a=D.a;
+ if(a==='tab'){tab=D.t;scrollTo(0,0)}else if(a==='dd')sel=D.n==='0'?today():add(sel,+D.n);
+ else if(a==='tg'){const r=ent(D.k,D.id,D.d);if(r)r.done=!r.done}
+ else if(a==='tm'){const was=isRun(D.k,D.id,D.d);stopT();if(!was)S.timer={k:D.k,id:D.id,date:D.d,acc:0,on:Date.now()}}
+ else if(a==='tp'){const t=S.timer;if(t){if(t.on){t.acc=el();t.on=0}else t.on=Date.now()}}else if(a==='ts')stopT();
+ else if(a==='x'){if(!confirm('Delete this task?'))return;if(isRun('t',D.id,D.d))S.timer=null;S.tasks=S.tasks.filter(t=>t.id!==D.id)}
+ else if(a==='mv'){const t=S.tasks.find(t=>t.id===D.id);if(t){if(isRun('t',t.id,t.date))S.timer.date=today();t.date=today()}}
+ else if(a==='mood'){const n=S.notes[sel]??={note:'',mood:''};n.mood=n.mood===D.m?'':D.m}
+ else if(a==='rep'){S.ledger.push({id:uid(),person:D.p,type:'paid',amount:+D.b,date:today(),note:'Repaid in full'});toast('Marked as repaid')}
+ else if(a==='lx'){if(!confirm('Delete this entry?'))return;S.ledger=S.ledger.filter(x=>x.id!==D.id)}
+ else if(a==='mx'){if(!confirm('Delete this memory?'))return;S.memories=S.memories.filter(x=>x.id!==D.id)}
+ else if(a==='mf')mf=D.f;else if(a==='rng')range=+D.n;
+ else if(a==='rn'){const r=S.routines.find(x=>x.id===D.id),n=prompt('Rename routine',r.name);if(n&&n.trim())r.name=n.trim()}
+ else if(a==='ra'){const r=S.routines.find(x=>x.id===D.id);r.off=!r.off}
+ else if(a==='rd'){if(!confirm('Delete this routine? Past history stays, but its name is lost.'))return;S.routines=S.routines.filter(x=>x.id!==D.id)}
+ else if(a==='exp'){S.bk=Date.now();download('tracker-backup-'+today()+'.json',JSON.stringify(S),'application/json')}
+ else if(a==='csv'){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';download('money-'+today()+'.csv',['Date,Person,Type,Amount,Note',...S.ledger.map(x=>[x.date,q(x.person),x.type==='got'?'Received':'Repaid',x.amount,q(x.note)].join(','))].join('\n'),'text/csv')}
+ save();render()});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
+ if(f.id==='addf'){const t=v.t.trim();if(!t)return;if(v.rep==='once')S.tasks.push({id:uid(),title:t,date:sel,done:false,sec:0});else S.routines.push({id:uid(),name:t,days:v.rep==='daily'?[0,1,2,3,4,5,6]:v.rep==='weekdays'?[1,2,3,4,5]:[wd(sel)],start:sel,off:false})}
+ else if(f.id==='moneyf')S.ledger.push({id:uid(),person:v.person.trim(),type:v.type,amount:Math.round(+v.amount*100)/100,date:v.date||today(),note:v.note.trim()});
+ else if(f.id==='memf')S.memories.push({id:uid(),type:v.type,title:v.title.trim(),rating:+v.rating,notes:v.notes.trim(),date:today()});
+ save();render()});
+document.addEventListener('input',e=>{if(e.target.id==='note'){(S.notes[sel]??={note:'',mood:''}).note=e.target.value;clearTimeout(input.h);input.h=setTimeout(save,400)}});function input(){}
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='cur'){S.cur=t.value;save();render()}
+ else if(t.id==='imp'&&t.files[0]){const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result),n=o.v===4?norm(o):(o.schema||o.activities)?conv(o):null;if(!n)throw 0;if(!confirm('Replace everything in this tracker with the backup?'))return;S=n;save();render();toast('Backup restored')}catch{toast('That file is not a valid backup')}};rd.readAsText(t.files[0])}});
+setInterval(()=>{if(!S?.timer)return;const c=clock(el());document.querySelectorAll('#dock .c,.clk').forEach(n=>n.textContent=c)},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S){if(sel<today()&&false)sel=today();render()}});
+(async()=>{try{S=JSON.parse(localStorage.getItem(KEY));if(S)S=norm(S)}catch{S=null}
+ if(!S){const old=await legacy();S=old||blank();if(old)toast('Imported your previous data');save()}
+ render();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+</script></body></html>

@@ -53,6 +53,7 @@
           <div id="activityEmpty" class="empty-state" hidden><span class="object-icon" aria-hidden="true">▤</span><strong>A little space for today</strong><p>Add an activity or bring a plan forward to get started.</p><button type="button" class="btn" id="emptyAdd">Add an activity</button></div>
           <div class="next-step" id="nextStep" aria-live="polite"></div>
         </section>
+        <section class="card completed-card"><details id="completedDetails"><summary><strong>Completed today</strong> <span id="completedCount">0</span></summary><div id="completedList"></div></details></section>
         <section class="card todo-card" aria-labelledby="todoHeading">
           <div class="section-heading"><div><h2 id="todoHeading">Today’s to-dos</h2><p>Quick one-off tasks for this date. Check them off when you’re done.</p></div></div>
           <form id="todoForm" class="inline-form"><label class="sr-only" for="todoInput">Add a to-do for today</label><input id="todoInput" name="title" maxlength="160" required placeholder="What do you need to do today?"><button type="submit" class="btn primary">Add to-do</button></form>
